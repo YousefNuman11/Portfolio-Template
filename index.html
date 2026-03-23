@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    /* General */
+    * {
+      margin: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+        body{
+            min-height: 100vh;
+        }
+    a{
+        color: rgb(128, 127, 127);
+        text-decoration: none;
+    }
+    a:hover{
+        color: blue;
+        transition: 0.5;
+    }
+
+
+    /* About Me Section */
+    header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px;
+        background-color: white;
+        color: rgb(128, 127, 127);
+    }
+    span{
+        color: rgb(231, 151, 1);
+    }
+
+    nav a{
+        margin: 0 15px;
+    }
+    .main-text{
+        background-image: url(./img/about-me.jpg);
+        height: 70vh;
+        background-size: cover;
+        background-position: center;
+        text-align: left;
+        padding: 10px;
+        color: white;
+    }
+    .main-text p{
+        margin: 20px;
+        font-weight: bold;
+        font-size: 20px;
+    }
+    .main-text h1{
+        color: rgb(30, 30, 30);
+        margin: 20px;
+    }
+    .main-text h3{
+        margin: 20px;
+    }
+    .btn{
+        color: white;
+        background-color: rgb(2, 2, 170);
+        padding: 20px 60px;
+        border-radius: 10px;
+        display: inline-block;
+        transition: 1s;
+    }
+    .btn:hover{
+        background-color:  rgb(1, 1, 116);
+        color: white;
+        padding: 30px 70px;
+    }
+    .icon{
+        display: inline-block;
+        margin-top: 30px;
+        margin-right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Services Section */
+    .services h2, .bottom-section h2{
+        color: blue;
+        font-weight: bold;
+        text-align: center;
+        margin:60px auto;
+        font-size: 40px;
+    }
+
+    .cards{
+        display: flex;
+        justify-content: space-between;
+    }
+    .card{
+        box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.4);
+        margin: 10px 20px;
+        padding: 20px 30px;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    .text{
+        margin-bottom: 10px;
+        color: dodgerblue;
+        font-weight: bold;
+        font-size: 30px;
+    }
+
+    .bottom{
+        text-align: center;
+        line-height: 1.4;
+
+    }
+
+    .image1{
+        background: url(./icons/back-end.png) center center/contain no-repeat;
+        height: 120px;
+        width: 120px;
+        margin: 20px auto 10px;
+    }
+    .image2{
+        background: url(./icons/front-end.png) center center/contain no-repeat;
+        height: 120px;
+        width: 120px;
+        margin: 20px auto 10px;
+    }
+    .image3{
+        background: url(./icons/database.png) center/contain no-repeat;
+        height: 120px;
+        width: 120px;
+        margin: 20px auto 10px;
+    }
+
+    /* Project Section */
+
+
+    .project-section{
+        background-color: rgb(1, 1, 119);
+        margin-top: 100px;
+    }
+
+    .project-section h2{
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        padding-top: 60px;
+    }
+    .pro-img{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        max-width: 980px;
+        margin: 30px auto 0;
+        padding-bottom: 60px;
+    }
+    .pro-img .card{
+        background-color: white;
+        flex: 0 1 calc(50% - 40px);
+        max-width: 420px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transform-origin: center;
+    }
+
+    .pro-img .card:hover{
+        transform: scale(1.04);
+        box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (max-width: 800px){
+        .pro-img .card{
+            flex: 0 1 calc(100% - 40px);
+        }
+    }
+
+    .img1{
+        background: url(./img/project1.jpg)  center/cover;
+        height: 200px;
+        width: 300px;
+        border-radius: 10px;
+    }
+
+    .img2{
+        background: url(./img/project2.jpg)  center/cover;
+        height: 200px;
+        width: 250px;
+        border-radius: 10px;
+    }
+
+    .img3{
+        background: url(./img/project3.jpg)  center/cover;
+        height: 200px;
+        width: 250px;
+        border-radius: 10px;
+    }
+
+    .img4{
+        background: url(./img/project4.jpg)  center/cover;
+        height: 200px;
+        width: 250px;
+        border-radius: 10px;
+    }
+    .img1,
+    .img2,
+    .img3,
+    .img4{
+        display: block;
+        width: 100%;
+        margin: 0;
+    }
+    .desc{
+        font-size: 14px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: left;
+        
+    }
+
+    .projectBottom{
+        display: flex;
+        justify-content: space-between;
+    }
+    .projectBottom p{
+        font-weight: 800;
+        font-size: 18px;
+    }
+    .blu{
+        color: blue;
+    }
+
+    /* Bottom Section */
+
+    .bottom-cards{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 980px;
+        margin: 0 auto 60px;
+    }
+
+    .bottom-cards .card{
+        flex: 0 1 320px;
+    }
+
+    .phone-img{
+        background: url(./icons/phone.png) center center/contain no-repeat;
+        height: 120px;
+        width: 120px;
+        margin: 20px auto 10px;
+    }
+
+    .email-img{
+        background: url(./icons/mail.png) center center/contain no-repeat;
+        height: 120px;
+        width: 120px;
+        margin: 20px auto 10px;
+    }
+
+    .bottom-cards .text{
+        color: black;
+    }
+
+    .copy-right{
+        background-color: rgb(0, 0, 54);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 30px;
+        gap: 20px;
+    }
+
+    .copy-left{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .copy-right img{
+        width: 28px;
+        height: 28px;
+        display: block;
+    }
+
+    .copy-right p{
+        color: white;
+        font-size: 18px;
+        font-weight: 900;
+    }
+    .span-bottom{
+        color: rgb(4, 33, 201);
+    }
+
+    @media (max-width: 1024px){
+        .cards{
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cards .card{
+            flex: 0 1 calc(50% - 40px);
+            max-width: 420px;
+        }
+    }
+
+    @media (max-width: 768px){
+        header{
+            flex-direction: column;
+            gap: 14px;
+            text-align: center;
+        }
+
+        nav{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .main-text{
+            height: auto;
+            min-height: 60vh;
+            padding: 20px 10px 30px;
+        }
+
+        .main-text p,
+        .main-text h1,
+        .main-text h3{
+            margin: 14px 10px;
+        }
+
+        .services h2,
+        .bottom-section h2{
+            font-size: 32px;
+            margin: 45px auto;
+        }
+
+        .cards .card,
+        .pro-img .card,
+        .bottom-cards .card{
+            flex: 0 1 calc(100% - 30px);
+            max-width: 560px;
+            margin: 10px 15px;
+        }
+
+        .projectBottom{
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .copy-right{
+            flex-direction: column;
+            text-align: center;
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 480px){
+        .btn{
+            padding: 14px 28px;
+        }
+
+        .btn:hover{
+            padding: 16px 30px;
+        }
+
+        .copy-right p{
+            font-size: 16px;
+        }
+    }
+
+
+
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <section class="About Me">
+    <div class="layer">
+        <header>
+            <h2>Yusef <span>Al-Numan</span></h2>
+            <nav>
+                <a href="#Services">Services</a>
+                <a href="#Projects">Projects</a>
+                <a href="#Contact">Contact</a>
+            </nav>
+        </header>
+
+        <div class="main-text">
+            <p>Hello, I'm Yusef Al-Numan</p>
+            <h1>Full-Stack Developer</h1>
+            <h3>I Love Building New Projects <h3>
+            <a href="#" class="btn">View my Work</a>
+
+            <div class="main-icons">
+            <a href="https://www.linkedin.com/in/yousef-numan-22410b233/" target="_blank"><img src="./icons/linkedin.png" class="icon"></a>
+            <a href="https://github.com/YousefNuman11" target="_blank"><img src="./icons/github.png" class="icon"></a>
+        </div>
+        </div>
+
+
+        <section class="services" id="Services">
+
+            <h2>Services</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="header image1"></div>
+                    <div class="header text">Backend</div>
+
+                    <div class="bottom">
+                        Responsible for server-side logic, APIs, and application functionality.
+                        Handles data processing and communication with the database.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="header image2"></div>
+                    <div class="header text">Frontend</div>
+                    
+                    <div class="bottom">
+                        Focuses on the user interface and user experience.
+                        Built using modern web technologies like HTML, CSS, and JavaScript.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="header image3"></div>
+                    <div class="header text">Database</div>
+                    <div class="bottom">
+                        Manages data storage, retrieval, and organization.
+                        Ensures data is structured, secure, and efficiently accessible.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="project-section" id="Projects">
+            <h2>Projects</h2>
+
+            <div class="pro-img">
+                <div class="card">
+                    <div class="img1"></div>
+                    <p class="desc">Script Writing & Video production</p>
+                    <div class="projectBottom">
+                        
+                        <p>DEV BOOKS</p>
+
+                        <a href="#">
+                        <p class="blu">MORE DETAILS</p>
+                        </a>
+
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img2"></div>
+                    <p class="desc">Script Writing & Video production</p>
+                    <div class="projectBottom">
+                        <p>DEV BOOKS</p>
+                        <a href="#">
+                        <p class="blu">MORE DETAILS</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img3"></div>
+                    <p class="desc">Script Writing & Video production</p>
+                    <div class="projectBottom">
+                        <p>DEV BOOKS</p>
+                        <a href="#">
+                        <p class="blu">MORE DETAILS</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img4"></div>
+                    <p class="desc">Script Writing & Video production</p>
+                    <div class="projectBottom">
+                        <p>DEV BOOKS</p>
+                        <a href="#">
+                        <p class="blu">MORE DETAILS</p>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="bottom-section">
+            <h2>Lets's work together</h2>
+
+
+            <div class="bottom-cards">
+                <div class="card">
+                    <div class="phone-img"></div>
+                    <div class="text">Phone</div>
+                    <div class="bottom">+962 791051279</div>
+                </div>
+
+                <div class="card">
+                    <div class="email-img"></div>
+                    <div class="text">Email</div>
+                    <div class="bottom">yousefsnuman@gmail.com</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="copy-right">
+            <p>Copyrights @ <span class="span-bottom">Yusef Al-Numan</span></p>
+            <div class="copy-left">
+                <a href="https://www.linkedin.com/in/yousef-numan-22410b233/" target="_blank"><img src="./icons/linkedin.png" alt="LinkedIn"></a>
+                <a href="https://github.com/YousefNuman11" target="_blank"><img src="./icons/github.png" alt="GitHub"></a>
+            </div>
+           
+        </section>
+
+</body>
+
+</html>
